@@ -1,0 +1,374 @@
+{% extends 'layout_vol_header.html' %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block pageTitle %}
+Choose search filters for your opportunity - NHS Volunteering
+{% endblock %}
+
+{% block beforeContent %}
+{{ backLink({
+"href": "../task-list",
+"text": "Go back"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <form action="tags" method="post">
+
+      <input type="hidden" name="r24-task-filters-complete" value="true">
+
+      <div class="nhsuk-form-group">
+
+        <fieldset class="nhsuk-fieldset">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l">
+            <h1 class="nhsuk-fieldset__heading">
+              <span class="nhsuk-caption-l nhsuk-caption--top">Create an opportunity advert</span>
+              Choose search filters for your opportunity
+            </h1>
+          </legend>
+
+          <div class="nhsuk-do-dont-list">
+            <h2 class="nhsuk-do-dont-list__label">Guidance</h2>
+            <p class="nhsuk-body">Search filters help users find more specific results.</p>
+            <p class="nhsuk-body">Select filters which are relevant to your opportunity.</p>
+          </div>
+
+          <div class="nhsuk-form-group">
+
+            <fieldset class="nhsuk-fieldset" aria-describedby="r24-filter-setting-hint">
+
+              <h2>Where is the setting of your opportunity?</h2>
+
+              <div class="nhsuk-hint" id="r24-filter-setting-hint">
+                Select all that apply
+              </div>
+
+              <div class="nhsuk-checkboxes">
+
+                <div class="nhsuk-checkboxes__item">
+                  <input class="nhsuk-checkboxes__input" id="r24-filter-setting-1" name="r24-filter-setting"
+                    type="checkbox" value="Hospital, hospice or other care facility">
+                  <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-setting-1">
+                    Hospital, hospice or other care facility
+                  </label>
+                </div>
+
+                <div class="nhsuk-checkboxes__item">
+                  <input class="nhsuk-checkboxes__input" id="r24-filter-setting-2" name="r24-filter-setting"
+                    type="checkbox" value="In the local community">
+                  <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-setting-2">
+                    In the local community
+                  </label>
+                </div>
+
+                <div class="nhsuk-checkboxes__item">
+                  <input class="nhsuk-checkboxes__input" id="r24-filter-setting-3" name="r24-filter-setting"
+                    type="checkbox" value="Office">
+                  <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-setting-3">
+                    Office
+                  </label>
+                </div>
+
+                <div class="nhsuk-checkboxes__item">
+                  <input class="nhsuk-checkboxes__input" id="r24-filter-setting-4" name="r24-filter-setting"
+                    type="checkbox" value="Outdoors">
+                  <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-setting-4">
+                    Outdoors
+                  </label>
+                </div>
+
+                <div class="nhsuk-checkboxes__divider">or</div>
+
+                <div class="nhsuk-checkboxes__item">
+                  <input class="nhsuk-checkboxes__input" id="r24-filter-setting-5" name="r24-filter-setting"
+                    type="checkbox" value="None of these">
+                  <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-setting-5">
+                    None of these
+                  </label>
+                </div>
+
+
+              </div>
+
+              <div style="margin-top: 50px;">
+                <h2>Who is the volunteer supporting?</h2>
+
+                <div class="nhsuk-hint" id="r24-filter-supporting-hint">
+                  Select all that apply
+                </div>
+
+                <div class="nhsuk-checkboxes">
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-1" name="r24-filter-supporting"
+                      type="checkbox" value="Children and young people">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-1">
+                      Children and young people
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-2" name="r24-filter-supporting"
+                      type="checkbox" value="Adults">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-2">
+                      Adults
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-3" name="r24-filter-supporting"
+                      type="checkbox" value="Senior citizens">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-3">
+                      Senior citizens
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-4" name="r24-filter-supporting"
+                      type="checkbox" value="Families">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-4">
+                      Families
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-5" name="r24-filter-supporting"
+                      type="checkbox" value="People with disabilities">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-5">
+                      People with disabilities
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-6" name="r24-filter-supporting"
+                      type="checkbox" value="People needing mental health support">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-6">
+                      People needing mental health support
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-7" name="r24-filter-supporting"
+                      type="checkbox" value="People with a life-limiting illness">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-7">
+                      People with a life-limiting illness
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__divider">or</div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-supporting-8" name="r24-filter-supporting"
+                      type="checkbox" value="None of these">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-supporting-8">
+                      None of these
+                    </label>
+                  </div>
+
+
+                </div>
+              </div>
+
+              <div style="margin-top: 50px;">
+                <h2>What type of volunteering is your opportunity?</h2>
+
+                <div class="nhsuk-hint" id="r24-filter-type-hint">
+                  Select all that apply
+                </div>
+
+                <div class="nhsuk-checkboxes">
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-1" name="r24-filter-type"
+                      type="checkbox" value="Supporting patients and people">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-1">
+                      Supporting patients and people
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-2" name="r24-filter-type"
+                      type="checkbox" value="Administration and digital">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-2">
+                      Administration and digital
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-3" name="r24-filter-type"
+                      type="checkbox" value="Driving and transport">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-3">
+                      Driving and transport
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-4" name="r24-filter-type"
+                      type="checkbox" value="Manual labour (DIY, gardening, warehouse)">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-4">
+                      Manual labour (DIY, gardening, warehouse)
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-5" name="r24-filter-type"
+                      type="checkbox" value="NHS Retail and fundraising">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-5">
+                      NHS Retail and fundraising
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-6" name="r24-filter-type"
+                      type="checkbox" value="Trustee and governance">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-6">
+                      Trustee and governance
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__divider">or</div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-type-7" name="r24-filter-type"
+                      type="checkbox" value="None of these">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-type-7">
+                      None of these
+                    </label>
+                  </div>
+
+
+                </div>
+              </div>
+
+              <div style="margin-top: 50px;">
+                <h2>Which age groups is this opportunity suitable for?</h2>
+
+                <p class="nhsuk-body">Volunteers may need to be a certain age to meet the requirements of the
+                  opportunity.</p>
+
+                <p class="nhsuk-body">If you want to stop volunteers who do not meet the age requirements from applying, you can add a pre-application question later.</p>
+
+                <div class="nhsuk-hint" id="r24-filter-ages-hint">
+                  Select all that apply.
+                </div>
+
+                <div class="nhsuk-checkboxes">
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-ages-1" name="r24-filter-ages"
+                      type="checkbox" value="13 to 15 years">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-ages-1">
+                      13 to 15 years
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-ages-2" name="r24-filter-ages"
+                      type="checkbox" value="16 to 17 years">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-ages-2">
+                      16 to 17 years
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-ages-3" name="r24-filter-ages"
+                      type="checkbox" value="18 years and over">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-ages-3">
+                      18 years and over
+                    </label>
+                  </div>
+
+                </div>
+
+                {# hidden for UR round 3 (NVPB-4447), remove the comment tags to bring it back
+                <p class="nhsuk-body nhsuk-u-margin-top-4">This means volunteers can filter opportunities based on their age.</p>
+                #}
+              </div>
+
+              <div style="margin-top: 50px;">
+
+                <h2>When do you need volunteers to be available?</h2>
+
+                <div class="nhsuk-hint" id="r24-filter-availability-hint">
+                  Select all that apply.
+                </div>
+
+                <div class="nhsuk-checkboxes">
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-1"
+                      name="r24-filter-availability" type="checkbox" value="Morning">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-1">
+                      Morning
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-2"
+                      name="r24-filter-availability" type="checkbox" value="Afternoon">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-2">
+                      Afternoon
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-3"
+                      name="r24-filter-availability" type="checkbox" value="Evening">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-3">
+                      Evening
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-4"
+                      name="r24-filter-availability" type="checkbox" value="Weekday">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-4">
+                      Weekday
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-5"
+                      name="r24-filter-availability" type="checkbox" value="Weekend">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-5">
+                      Weekend
+                    </label>
+                  </div>
+
+                  <div class="nhsuk-checkboxes__item">
+                    <input class="nhsuk-checkboxes__input" id="r24-filter-availability-6"
+                      name="r24-filter-availability" type="checkbox" value="Flexible">
+                    <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-filter-availability-6">
+                      Flexible
+                    </label>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </fieldset>
+
+          </div>
+
+
+          <button class="nhsuk-button" data-module="nhsuk-button" type="submit" style="margin-top: 30px;">
+            Save and continue
+          </button>
+
+
+          <p class="nhsuk-body">
+            <a href="../task-list?r24-task-filters-in-progress=true" class="nhsuk-link nhsuk-link--no-visited-state">Save and come back later</a>
+          </p>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

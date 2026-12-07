@@ -1,0 +1,98 @@
+{% extends 'layout_vol_header.html' %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block pageTitle %}
+  Question page
+{% endblock %}
+
+{% block beforeContent %}
+  {{ backLink({
+    "href": "../task-list-completed",
+    "text": "Go back"
+  }) }}
+{% endblock %}
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      
+
+      <h1 class="nhsuk-heading-l">
+        <span class="nhsuk-caption-l nhsuk-caption--top">Create an opportunity advert</span>
+        Add a summary
+      </h1>
+
+      <form action="opportunity-description" method="post" class="form">
+
+        <div class="nhsuk-form-group">
+          <div class="nhsuk-hint" id="r9-preview-with-hint-text-hint">
+            This is a brief summary of the opportunity. Volunteers will see it in their search results but not the main advert.
+          </div>
+
+          <div class="nhsuk-do-dont-list">
+            <h2 class="nhsuk-do-dont-list__label">Guidance</h2>
+            <p class="nhsuk-body">This is your opportunity to attract interest in the opportunity</p>
+            <p class="nhsuk-body">You could explain:</p>
+            <ul class="nhsuk-list nhsuk-list--bullet" role="list">
+              <li>the main activities they will do</li>
+              <li>how they will help patients, service users or the community</li>
+              <li>what they will get out of the opportunity, such as experience, skills or confidence</li>
+            </ul>
+
+            <details class="nhsuk-details">
+              <summary class="nhsuk-details__summary">
+                <span class="nhsuk-details__summary-text">
+                  What a volunteer may see
+                </span>
+              </summary>
+              <div class="nhsuk-details__text">
+                <p class="nhsuk-heading-l nhsuk-u-margin-bottom-0">Trolley volunteer</p>
+                <p class="nhsuk-heading-m">Leeds, LS9 7TF</p>
+                <p class="nhsuk-body">Support patients during their stay in hospital by offering refreshments, newspapers and friendly conversation.</p>
+                <p class="nhsuk-body">You'll help make people feel comfortable and valued while building confidence and customer service skills.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="nhsuk-form-group">
+            <label class="nhsuk-label" for="r9-preview">
+              Enter a summary
+            </label>
+            <div class="govuk-character-count" data-module="govuk-character-count" data-maxlength="600">
+              <div class="nhsuk-form-group ">
+                <!-- to enable rich text, add class of text-editor-2 to textarea element -->
+                <textarea rows="15" class="nhsuk-textarea nhsuk-textarea-character-count nhsuk-textarea-character-count-max-600"></textarea>
+                <p class="nhsuk-hint nhsuk-hint-character-count nhsuk-hint-character-count-remaining" >
+                    You have <span class="nhsuk-character-count-remaining"></span> characters remaining
+                </p>
+                <p class="nhsuk-hint nhsuk-hint-character-count nhsuk-hint-character-count-toomany govuk-error-message" >
+                  You have <span class="nhsuk-character-count-toomany"></span> characters too many
+              </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="nhsuk-inset-text">
+          <span class="nhsuk-u-visually-hidden">Information: </span>
+        
+          <p>If you have copied and pasted text, check it looks okay before continuing as sometimes formatting errors can occur.</p>
+        </div>
+
+        <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+          Save and continue
+        </button>
+
+        <p class="nhsuk-body">              
+          <a href="../task-list-in-progress" class="nhsuk-link nhsuk-link--no-visited-state">Save and come back later</a>
+        </p>
+        
+
+      </form>
+
+    </div>
+  </div>
+  
+
+{% endblock %}

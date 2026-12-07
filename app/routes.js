@@ -1299,6 +1299,208 @@ router.post('/r9-contact-details-answer', function (req, res) {
     res.redirect(r23NextPreApplicationPage(req.session.data, 'distance'))
   })
 
+  // ROUTES FOR R24 create an opportunity journey
+
+  router.post('/r24-contact-details-answer', function (req, res) {
+
+    // Get the answer from session data
+    const r24contactDetails = req.session.data['r9-contact-details']
+
+    if (r24contactDetails === 'no') {
+      res.redirect('/r24/questions/contact-details-change')
+    } else {
+      req.session.data['r24-task-contact-complete'] = 'true'
+      res.redirect('/r24/questions/choose-search-filters')
+    }
+  })
+
+  router.post('/r24-receive-applications-answer', function (req, res) {
+
+    res.redirect('/r24/questions/alt-closing-date')
+  })
+
+  router.post('/r24-closing-date-answer', function (req, res) {
+
+    // Get the answer from session data
+    const r24closingDate = req.session.data['r9-closing-date']
+
+    if (r24closingDate === 'yes') {
+      res.redirect('/r24/questions/alt-closing-date-answer')
+    } else {
+      req.session.data['r24-task-closing-date-complete'] = 'true'
+      res.redirect('/r24/questions/email-updates')
+    }
+  })
+
+  // choose address - if "the address is not listed here"
+
+  router.post('/r24-choose-address-answer', function (req, res) {
+
+    // Get the answer from session data
+    const r24chooseAddress = req.session.data['r9-choose-address']
+
+    if (r24chooseAddress === 'not-listed') {
+      res.redirect('/r24/questions/manual-address')
+    } else {
+      res.redirect('/r24/questions/another-location')
+    }
+  })
+
+  // add another location - if "answer is yes"
+
+  router.post('/r24-another-location-answer', function (req, res) {
+
+    // Get the answer from session data
+    const r24anotherLocation = req.session.data['r9-another-location']
+
+    if (r24anotherLocation === 'yes') {
+      res.redirect('/r24/questions/address')
+    } else {
+      res.redirect('/r24/questions/check-location')
+    }
+  })
+
+  // ROUTES FOR R24 email updates (post-UR iteration Aug 2026: checkboxes for
+  // per-application, weekly summary, both, or the exclusive No email updates).
+  // No email updates completes the task; any yes goes on to choose who receives them
+
+  router.post('/r24-email-updates-answer', function (req, res) {
+
+    // this page is only in the create journey, so leave any live listing edit
+    delete req.session.data['r24-email-editing-live']
+
+    let selected = req.session.data['r24-email-updates'] || []
+    if (!Array.isArray(selected)) {
+      selected = [selected]
+    }
+
+    if (selected.length && selected.every((value) => value === 'No email updates')) {
+      req.session.data['r24-task-email-complete'] = 'true'
+      res.redirect('/r24/task-list')
+    } else {
+      res.redirect('/r24/questions/email-updates-answer')
+    }
+  })
+
+  // Who will receive email updates: the email address is stored as the value;
+  // "Email address not listed" goes to manual entry
+  router.post('/r24-email-recipient-answer', function (req, res) {
+
+    if (req.session.data['r24-email-recipient'] === 'Email address not listed') {
+      res.redirect('/r24/questions/email-updates-manual-input')
+    } else {
+      res.redirect('/r24/questions/email-details')
+    }
+  })
+
+  // Is this the correct email address: No goes back to choose someone else
+  // (listed address) or to enter the address again (address not listed)
+  function r24EmailCheckAnswer(noPage) {
+    return function (req, res) {
+
+      if (req.session.data['r24-email-check'] === 'No, I want to choose someone else') {
+        res.redirect(noPage)
+      } else if (req.session.data['r24-email-editing-live'] === 'true') {
+        // came from the keep the same settings page on a live listing
+        delete req.session.data['r24-email-editing-live']
+        res.redirect('/r24/edit-task-list')
+      } else {
+        req.session.data['r24-task-email-complete'] = 'true'
+        res.redirect('/r24/task-list')
+      }
+    }
+  }
+
+  router.post('/r24-email-check-answer', r24EmailCheckAnswer('/r24/questions/email-updates-answer'))
+  router.post('/r24-email-manual-check-answer', r24EmailCheckAnswer('/r24/questions/email-updates-manual-input'))
+
+  // Keep the same settings for email updates (live listing, from the edit task
+  // list): Yes and Turn off go back to the edit task list; choosing a different
+  // email address goes through the who will receive pages and returns there
+  router.post('/r24-change-email-updates-answer', function (req, res) {
+
+    const answer = req.session.data['r24-change-email-updates']
+
+    if (answer === 'No, I want to choose someone else') {
+      req.session.data['r24-email-editing-live'] = 'true'
+      res.redirect('/r24/questions/email-updates-answer')
+    } else {
+      delete req.session.data['r24-email-editing-live']
+      if (answer === 'Turn off email updates') {
+        req.session.data['r24-email-updates'] = 'No email updates'
+      }
+      res.redirect('/r24/edit-task-list')
+    }
+  })
+
+  // ROUTES FOR R24 pre-application questions
+
+  // the distance question only applies to fixed locations. With no location
+  // answer in the session (stakeholders clicking through) it stays available
+  function r24DistanceQuestionAllowed(data) {
+    return !['area', 'location-larger-area'].includes(data['r9-location'])
+  }
+
+  // location answer: varying locations or remote drops any stored distance
+  // selection so the check answers page and volunteer side follow suit
+  router.post('/r24-location-answer', function (req, res) {
+    const data = req.session.data
+    if (!r24DistanceQuestionAllowed(data)) {
+      let selected = data['r24-pre-application-questions']
+      if (selected !== undefined) {
+        if (!Array.isArray(selected)) {
+          selected = [selected]
+        }
+        data['r24-pre-application-questions'] = selected.filter((question) => question !== 'distance')
+      }
+    }
+    res.redirect('/r24/questions/availability')
+  })
+
+  // work out the next selected question page, or receive applications (next
+  // task in Select application settings) if none are left
+  function r24NextPreApplicationPage(data, current) {
+
+    let selected = data['r24-pre-application-questions'] || []
+    if (!Array.isArray(selected)) {
+      selected = [selected]
+    }
+    if (!r24DistanceQuestionAllowed(data)) {
+      selected = selected.filter((question) => question !== 'distance')
+    }
+
+    const order = ['age', 'licence', 'distance']
+    const pages = {
+      'age': '/r24/questions/pre-application-minimum-age',
+      'licence': '/r24/questions/pre-application-licence',
+      'distance': '/r24/questions/pre-application-distance'
+    }
+
+    for (const question of order.slice(order.indexOf(current) + 1)) {
+      if (selected.includes(question)) {
+        return pages[question]
+      }
+    }
+    data['r24-pre-application-complete'] = 'true'
+    return '/r24/questions/recieve-applications'
+  }
+
+  router.post('/r24-select-pre-application-questions-answer', function (req, res) {
+    res.redirect(r24NextPreApplicationPage(req.session.data, null))
+  })
+
+  router.post('/r24-pre-application-minimum-age-answer', function (req, res) {
+    res.redirect(r24NextPreApplicationPage(req.session.data, 'age'))
+  })
+
+  router.post('/r24-pre-application-licence-answer', function (req, res) {
+    res.redirect(r24NextPreApplicationPage(req.session.data, 'licence'))
+  })
+
+  router.post('/r24-pre-application-distance-answer', function (req, res) {
+    res.redirect(r24NextPreApplicationPage(req.session.data, 'distance'))
+  })
+
   // ROUTES FOR R12 recruiter email selection for email updates
 
   router.post('/r12/questions/email-details', function (req, res) {

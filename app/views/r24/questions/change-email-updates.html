@@ -1,0 +1,76 @@
+{% extends 'layout_vol_header.html' %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block pageTitle %}
+Do you want to keep the same settings for email updates? - NHS Volunteering
+{% endblock %}
+
+{% block beforeContent %}
+{{ backLink({
+"href": "/r24/edit-task-list",
+"text": "Go back"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <form action="/r24-change-email-updates-answer" method="post" class="form">
+
+      <div class="nhsuk-form-group">
+
+        <fieldset class="nhsuk-fieldset">
+          <h1 class="nhsuk-heading-l">
+            <span class="nhsuk-caption-l nhsuk-caption--top">Select application settings</span>
+            Do you want to keep the same settings for email updates?
+          </h1>
+
+          {{ insetText({
+            html: "<p>" + ((data['r24-email-recipient'] or 'mike.asparagus@nhs.uk') | escape) + "</p>"
+          }) }}
+
+          <div class="nhsuk-radios">
+
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r24-change-email-updates-1" name="r24-change-email-updates" type="radio" value="yes" {{ checked("r24-change-email-updates", "yes") }}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r24-change-email-updates-1">
+                Yes
+              </label>
+            </div>
+
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r24-change-email-updates-2" name="r24-change-email-updates" type="radio" value="No, I want to choose someone else" {{ checked("r24-change-email-updates", "No, I want to choose someone else") }}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r24-change-email-updates-2">
+                No, I want to choose a different email address
+              </label>
+            </div>
+
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r24-change-email-updates-3" name="r24-change-email-updates" type="radio" value="Turn off email updates" {{ checked("r24-change-email-updates", "Turn off email updates") }}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r24-change-email-updates-3">
+                Turn off email updates
+              </label>
+            </div>
+
+          </div>
+        </fieldset>
+
+      </div>
+
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Save and continue
+      </button>
+
+    </form>
+
+    <p class="nhsuk-body">
+      <a href="/r24/edit-task-list" class="nhsuk-link nhsuk-link--no-visited-state">Save and come back
+        later</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

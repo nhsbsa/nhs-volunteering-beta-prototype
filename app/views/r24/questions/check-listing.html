@@ -83,17 +83,17 @@ Check your answers before publishing your listing - NHS Volunteering
     {% if emailUpdatesRaw is string %}{% set emailUpdatesList = [emailUpdatesRaw] %}{% elif emailUpdatesRaw %}{% set emailUpdatesList = emailUpdatesRaw %}{% else %}{% set emailUpdatesList = [] %}{% endif %}
     {% set emailUpdates = [] %}
     {% for value in emailUpdatesList %}{% if value and value != '_unchecked' %}{% set _ = emailUpdates.push(value) %}{% endif %}{% endfor %}
-    {% if not emailUpdates | length %}{% set emailUpdates = ['Yes, weekly summary email'] %}{% endif %}
+    {% if not emailUpdates | length %}{% set emailUpdates = ['Yes'] %}{% endif %}
     {% set emailUpdatesHtml %}
     {% for value in emailUpdates %}
     <p>{{ value }}</p>
     {% endfor %}
     {% endset %}
     {% set emailRecipientRow = {
-    key: { text: "Who will receive email updates" },
+    key: { text: "Choose one person to receive email updates" },
     value: { text: data['r24-email-recipient'] or "mike.asparagus@nhs.uk" },
-    actions: { items: [ { href: "email-updates-answer", text: "Change", visuallyHiddenText: "Who will receive email updates" } ] }
-    } if 'No email updates' not in emailUpdates else false %}
+    actions: { items: [ { href: "email-updates-answer", text: "Change", visuallyHiddenText: "Choose one person to receive email updates" } ] }
+    } if 'No' not in emailUpdates else false %}
 
     {# Accessible features hidden for UR round 3 (NVPB-4446), set to true to bring the row back #}
     {% set showAccessibleFeatures = false %}

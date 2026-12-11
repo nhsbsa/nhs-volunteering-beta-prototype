@@ -1360,9 +1360,8 @@ router.post('/r9-contact-details-answer', function (req, res) {
     }
   })
 
-  // ROUTES FOR R24 email updates (post-UR iteration Aug 2026: checkboxes for
-  // per-application, weekly summary, both, or the exclusive No email updates).
-  // No email updates completes the task; any yes goes on to choose who receives them
+  // ROUTES FOR R24 email updates (weekly only for J19, Dec 2026: Yes or No radios
+  // as on the Miro flow). No completes the task; Yes goes on to choose who receives them
 
   router.post('/r24-email-updates-answer', function (req, res) {
 
@@ -1374,7 +1373,7 @@ router.post('/r9-contact-details-answer', function (req, res) {
       selected = [selected]
     }
 
-    if (selected.length && selected.every((value) => value === 'No email updates')) {
+    if (selected.length && selected.every((value) => value === 'No')) {
       req.session.data['r24-task-email-complete'] = 'true'
       res.redirect('/r24/task-list')
     } else {
@@ -1427,7 +1426,7 @@ router.post('/r9-contact-details-answer', function (req, res) {
     } else {
       delete req.session.data['r24-email-editing-live']
       if (answer === 'Turn off email updates') {
-        req.session.data['r24-email-updates'] = 'No email updates'
+        req.session.data['r24-email-updates'] = 'No'
       }
       res.redirect('/r24/edit-task-list')
     }

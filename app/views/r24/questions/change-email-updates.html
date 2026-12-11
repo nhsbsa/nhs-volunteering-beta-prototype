@@ -28,7 +28,7 @@ Do you want to keep the same settings for email updates? - NHS Volunteering
           </h1>
 
           {{ insetText({
-            html: "<p>" + ((data['r24-email-recipient'] or 'mike.asparagus@nhs.uk') | escape) + "</p>"
+            html: "<p>Weekly email updates will be sent to <strong>" + ((data['r24-email-recipient'] or 'mike.asparagus@nhs.uk') | escape) + "</strong>.</p>"
           }) }}
 
           <div class="nhsuk-radios">

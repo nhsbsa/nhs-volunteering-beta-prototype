@@ -33,7 +33,7 @@ Is this the correct email address? - NHS Volunteering
           </div>
 
           {{ insetText({
-            html: "<p>" + ((data['r24-email-recipient'] or 'northerncarealliance.recruitment@nhs.uk') | escape) + "</p>"
+            html: "<p>Weekly email updates will be sent to <strong>" + ((data['r24-email-recipient'] or 'northerncarealliance.recruitment@nhs.uk') | escape) + "</strong>.</p>"
           }) }}
 
 

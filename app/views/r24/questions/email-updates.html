@@ -23,44 +23,32 @@ Do you want to set up email updates for this opportunity? - NHS Volunteering
       <div class="nhsuk-form-group">
 
         <fieldset class="nhsuk-fieldset" aria-describedby="r24-email-updates-hint">
-          <h1 class="nhsuk-heading-l">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l">
             <span class="nhsuk-caption-l nhsuk-caption--top">Select application settings</span>
-            Do you want to set up email updates for this opportunity?
-          </h1>
+            <h1 class="nhsuk-fieldset__heading">
+              Do you want to set up email updates for this opportunity?
+            </h1>
+          </legend>
 
           <div class="nhsuk-hint" id="r24-email-updates-hint">
-            Select all that apply
+            The person you select will receive weekly updates about new applications for this opportunity.
           </div>
 
-          <div class="nhsuk-checkboxes">
-            <input type="hidden" name="r24-email-updates" value="_unchecked">
+          <div class="nhsuk-radios">
 
-            <div class="nhsuk-checkboxes__item">
-              <input class="nhsuk-checkboxes__input" id="r24-email-updates-1" name="r24-email-updates" type="checkbox"
-                value="Yes, email updates every time someone applies" {{ checked("r24-email-updates", "Yes, email updates every time someone applies") }}
-                data-checkbox-exclusive-group="r24-email-updates">
-              <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-email-updates-1">
-                Yes, email updates every time someone applies
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r24-email-updates-1" name="r24-email-updates" type="radio"
+                value="Yes" {{ checked("r24-email-updates", "Yes") }}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r24-email-updates-1">
+                Yes
               </label>
             </div>
 
-            <div class="nhsuk-checkboxes__item">
-              <input class="nhsuk-checkboxes__input" id="r24-email-updates-2" name="r24-email-updates" type="checkbox"
-                value="Yes, weekly summary email" {{ checked("r24-email-updates", "Yes, weekly summary email") }}
-                data-checkbox-exclusive-group="r24-email-updates">
-              <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-email-updates-2">
-                Yes, weekly summary email
-              </label>
-            </div>
-
-            <div class="nhsuk-checkboxes__divider">or</div>
-
-            <div class="nhsuk-checkboxes__item">
-              <input class="nhsuk-checkboxes__input" id="r24-email-updates-3" name="r24-email-updates" type="checkbox"
-                value="No email updates" {{ checked("r24-email-updates", "No email updates") }} data-checkbox-exclusive
-                data-checkbox-exclusive-group="r24-email-updates">
-              <label class="nhsuk-label nhsuk-checkboxes__label" for="r24-email-updates-3">
-                No email updates
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r24-email-updates-2" name="r24-email-updates" type="radio"
+                value="No" {{ checked("r24-email-updates", "No") }}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r24-email-updates-2">
+                No
               </label>
             </div>
 
@@ -84,6 +72,5 @@ Do you want to set up email updates for this opportunity? - NHS Volunteering
   </div>
 </div>
 
-<script src="/nhsuk-frontend/nhsuk.min.js"></script>
 
 {% endblock %}

@@ -28,9 +28,11 @@ Is this the correct email address? - NHS Volunteering
             Is this the correct email address?
           </h1>
 
+          {# hint hidden for J19, Dec 2026. Uncomment to bring it back
           <div class="nhsuk-hint">
             These details will be used to update them about new applications for this listing.
           </div>
+          #}
 
           {{ insetText({
             html: "<p>Weekly email updates will be sent to <strong>" + ((data['r24-email-recipient'] or 'mike.asparagus@nhs.uk') | escape) + "</strong>.</p>"

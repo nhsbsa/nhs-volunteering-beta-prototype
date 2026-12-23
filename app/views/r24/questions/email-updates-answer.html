@@ -8,7 +8,7 @@ Choose one person to receive email updates - NHS Volunteering
 
 {% block beforeContent %}
 {{ backLink({
-"href": ("/r24/questions/change-email-updates" if data['r24-email-editing-live'] == 'true' else "/r24/questions/email-updates"),
+"href": ("/r24/questions/check-listing" if data['r24-return-start'] == '/r24/questions/email-updates-answer' else ("/r24/questions/change-email-updates" if data['r24-return-start'] == '/r24/questions/change-email-updates' else "/r24/questions/email-updates")),
 "text": "Go back"
 }) }}
 {% endblock %}
@@ -163,7 +163,7 @@ Choose one person to receive email updates - NHS Volunteering
     </form>
 
     <p class="nhsuk-body">
-      <a href="{{ '/r24/edit-task-list' if data['r24-email-editing-live'] == 'true' else '/r24/task-list?r24-task-email-in-progress=true' }}" class="nhsuk-link nhsuk-link--no-visited-state">Save and come back
+      <a href="/r24/task-list?r24-task-email-in-progress=true" class="nhsuk-link nhsuk-link--no-visited-state">Save and come back
         later</a>
     </p>
 

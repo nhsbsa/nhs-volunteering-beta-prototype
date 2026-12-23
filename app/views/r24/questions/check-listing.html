@@ -265,7 +265,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "../edit-journey/broader-locations/location",
+    href: "location",
     text: "Change",
     visuallyHiddenText: "Location 1"
     }
@@ -282,7 +282,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "../edit-journey/broader-locations/check-location-area-name",
+    href: "check-location-area-name",
     text: "Change",
     visuallyHiddenText: "Location 1"
     }
@@ -299,7 +299,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "../edit-journey/broader-locations/check-location-radius",
+    href: "check-location-radius",
     text: "Change",
     visuallyHiddenText: "Location 1"
     }
@@ -322,7 +322,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "../edit-journey/broader-locations/location-larger-area",
+    href: "location-larger-area",
     text: "Change",
     visuallyHiddenText: "Location 1"
     }
@@ -483,7 +483,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "closing-date",
+    href: "alt-closing-date",
     text: "Change",
     visuallyHiddenText: "Location 2"
     }
@@ -500,7 +500,7 @@ Check your answers before publishing your listing - NHS Volunteering
     actions: {
     items: [
     {
-    href: "email-updates",
+    href: "change-email-updates" if data['r24-journey'] and data['r24-journey'] != '/r24/task-list' else "email-updates",
     text: "Change",
     visuallyHiddenText: "Email updates"
     }
@@ -520,7 +520,7 @@ Check your answers before publishing your listing - NHS Volunteering
       </a>
     </form>
 
-    <p><a href="...">Save and come back later</a></p>
+    <p><a href="/r24/task-list">Save and come back later</a></p>
 
 
 

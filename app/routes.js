@@ -1301,6 +1301,130 @@ router.post('/r9-contact-details-answer', function (req, res) {
 
   // ROUTES FOR R24 create an opportunity journey
 
+  // RETURN TO THE RIGHT PLACE. The question pages are shared by three journeys
+  // (new listing, edit a live listing, reuse a listing), each with its own task list.
+  // r24-journey is the task list the recruiter is working from.
+  // r24-return-to is where a single task goes back to once it is saved or Go back is
+  // clicked: check your answers when it was opened from a Change link, or the edit or
+  // reuse task list. A new listing has none, so its questions run on one after another.
+  // r24-return-start is the page that task was opened on.
+  const r24NewTaskList = '/r24/task-list'
+  const r24EditTaskList = '/r24/edit-task-list'
+  const r24ReuseTaskList = '/r24/manage-listing/reuse-listing-task-list'
+  const r24TaskLists = [r24NewTaskList, r24EditTaskList, r24ReuseTaskList]
+  const r24CheckListing = '/r24/questions/check-listing'
+
+  // the question pages that make up one task
+  const r24TaskPages = [
+    ['new-name'],
+    ['summary'],
+    ['opportunity-description'],
+    ['looking-for'],
+    ['overview-process'],
+    ['support-volunteers'],
+    ['location'],
+    ['check-location-area-name'],
+    ['check-location-radius'],
+    ['location-larger-area', 'choose-address-larger-area', 'manual-address-larger-area', 'manual-address'],
+    ['availability'],
+    ['contact-details', 'contact-details-change'],
+    ['choose-search-filters'],
+    ['tags'],
+    ['choose-accessible-filters'],
+    ['select-pre-application-questions', 'pre-application-minimum-age', 'pre-application-licence', 'pre-application-distance'],
+    ['recieve-applications'],
+    ['review-questions'],
+    ['alt-closing-date', 'alt-closing-date-answer'],
+    ['email-updates', 'change-email-updates', 'email-updates-answer', 'email-details', 'email-updates-manual-input', 'email-details-manual-confirm-2']
+  ].map((pages) => pages.map((page) => `/r24/questions/${page}`))
+
+  router.use('/r24', function (req, res, next) {
+    const data = req.session.data
+    const page = (req.baseUrl + req.path).replace(/\/$/, '')
+    const isTaskList = r24TaskLists.includes(page)
+    const isQuestion = page.startsWith('/r24/questions/') && page !== r24CheckListing
+
+    if (!isTaskList && !isQuestion && page !== r24CheckListing) {
+      return next()
+    }
+
+    // The kit has already copied session data into res.locals.data for this request, so update both
+    const setData = (key, value) => {
+      if (value === undefined) {
+        delete data[key]
+        delete res.locals.data[key]
+      } else {
+        data[key] = value
+        res.locals.data[key] = value
+      }
+    }
+    const finishTask = () => {
+      setData('r24-return-to', undefined)
+      setData('r24-return-start', undefined)
+    }
+
+    const from = (req.get('Referer') || '').replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0].replace(/\/$/, '')
+    const returnTo = data['r24-return-to']
+    const openTask = r24TaskPages.find((pages) => pages.includes(data['r24-return-start'])) || []
+    const saveForLater = Object.keys(req.query).some((key) => key.endsWith('-in-progress'))
+
+    // leaving the open task (saved, or Go back from its first page)
+    if (returnTo && page !== returnTo && openTask.includes(from) && !openTask.includes(page) && !saveForLater) {
+      return res.redirect(returnTo)
+    }
+
+    // "Enter a different email address" was picked but no address was given
+    if (!isQuestion && data['r24-email-recipient'] === 'Email address not listed') {
+      setData('r24-email-recipient', undefined)
+    }
+
+    if (isTaskList) {
+      finishTask()
+
+      // the shared pages all link to /r24/task-list, so send edit and reuse to their own one
+      const fromSharedPage = /^\/r24\/(questions|errors)\//.test(from) || ['/r24/preview', '/r24/are-you-sure-delete'].includes(from)
+      const journey = data['r24-journey']
+      if (page === r24NewTaskList && fromSharedPage && journey && journey !== r24NewTaskList) {
+        return res.redirect(journey)
+      }
+      setData('r24-journey', page)
+
+      // starting to reuse a listing: application settings begin as not started
+      if (from === '/r24/manage-listing/reuse-listing-interstitial') {
+        setData('r24-pre-application-complete', undefined)
+        for (const task of ['pre-application', 'receive', 'closing-date', 'email']) {
+          setData(`r24-task-${task}-complete`, undefined)
+          setData(`r24-task-${task}-in-progress`, undefined)
+        }
+      }
+      return next()
+    }
+
+    if (page === r24CheckListing) {
+      finishTask()
+      // opened from anywhere else in R24 (such as a draft) it belongs to a new listing
+      if (from.startsWith('/r24/') && !from.startsWith('/r24/questions/') && from !== '/r24/preview' && !r24TaskLists.includes(from)) {
+        setData('r24-journey', r24NewTaskList)
+      }
+      return next()
+    }
+
+    const startsTask = r24TaskPages.some((pages) => pages.includes(page))
+    if (startsTask && [r24CheckListing, r24EditTaskList, r24ReuseTaskList].includes(from)) {
+      setData('r24-return-to', from)
+      setData('r24-return-start', page)
+    } else if (!openTask.includes(from)) {
+      finishTask()
+    }
+
+    // email updates are turned off, so there are no settings to keep
+    if (page === '/r24/questions/change-email-updates' && data['r24-email-updates'] === 'No') {
+      return res.redirect('/r24/questions/email-updates')
+    }
+
+    next()
+  })
+
   router.post('/r24-contact-details-answer', function (req, res) {
 
     // Get the answer from session data
@@ -1365,8 +1489,8 @@ router.post('/r9-contact-details-answer', function (req, res) {
 
   router.post('/r24-email-updates-answer', function (req, res) {
 
-    // this page is only in the create journey, so leave any live listing edit
-    delete req.session.data['r24-email-editing-live']
+    // a new answer here replaces any earlier keep the same settings answer
+    delete req.session.data['r24-change-email-updates']
 
     let selected = req.session.data['r24-email-updates'] || []
     if (!Array.isArray(selected)) {
@@ -1394,16 +1518,14 @@ router.post('/r9-contact-details-answer', function (req, res) {
 
   // Is this the correct email address: No goes back to choose someone else
   // (listed address) or to enter the address again (address not listed)
+  // Yes finishes the task; /r24/task-list sends edit, reuse and Change links on to the right place
   function r24EmailCheckAnswer(noPage) {
     return function (req, res) {
 
       if (req.session.data['r24-email-check'] === 'No, I want to choose someone else') {
         res.redirect(noPage)
-      } else if (req.session.data['r24-email-editing-live'] === 'true') {
-        // came from the keep the same settings page on a live listing
-        delete req.session.data['r24-email-editing-live']
-        res.redirect('/r24/edit-task-list')
       } else {
+        delete req.session.data['r24-change-email-updates']
         req.session.data['r24-task-email-complete'] = 'true'
         res.redirect('/r24/task-list')
       }
@@ -1413,22 +1535,22 @@ router.post('/r9-contact-details-answer', function (req, res) {
   router.post('/r24-email-check-answer', r24EmailCheckAnswer('/r24/questions/email-updates-answer'))
   router.post('/r24-email-manual-check-answer', r24EmailCheckAnswer('/r24/questions/email-updates-manual-input'))
 
-  // Keep the same settings for email updates (live listing, from the edit task
-  // list): Yes and Turn off go back to the edit task list; choosing a different
-  // email address goes through the who will receive pages and returns there
+  // Keep the same settings for email updates (editing or reusing a listing): Yes and
+  // Turn off finish the task; choosing a different email address goes through the who
+  // will receive pages first
   router.post('/r24-change-email-updates-answer', function (req, res) {
 
     const answer = req.session.data['r24-change-email-updates']
 
     if (answer === 'No, I want to choose someone else') {
-      req.session.data['r24-email-editing-live'] = 'true'
       res.redirect('/r24/questions/email-updates-answer')
     } else {
-      delete req.session.data['r24-email-editing-live']
       if (answer === 'Turn off email updates') {
         req.session.data['r24-email-updates'] = 'No'
+        delete req.session.data['r24-change-email-updates']
       }
-      res.redirect('/r24/edit-task-list')
+      req.session.data['r24-task-email-complete'] = 'true'
+      res.redirect('/r24/task-list')
     }
   })
 

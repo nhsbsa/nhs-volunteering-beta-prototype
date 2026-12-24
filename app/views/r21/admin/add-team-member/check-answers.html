@@ -1,0 +1,69 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey (add a team member). To-be check your answers screen on the H7 Miro board: new Mobile number row, "Work telephone number" renamed "Phone number".
+    Change links go back to the question with focus on that field, then Continue comes back here.
+    Example values (from the to-be screen) show when nothing has been entered, for example on a direct link. #}
+
+{% block pageTitle %}
+Check your answers - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-back-link">
+      <a class="nhsuk-back-link__link" href="permissions">
+        <svg class="nhsuk-icon nhsuk-icon__chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="24" width="24">
+          <path d="M8.5 12c0-.3.1-.5.3-.7l5-5c.4-.4 1-.4 1.4 0s.4 1 0 1.4L10.9 12l4.3 4.3c.4.4.4 1 0 1.4s-1 .4-1.4 0l-5-5c-.2-.2-.3-.4-.3-.7z"></path>
+        </svg>
+        Go back</a>
+    </div>
+
+    <h1 class="nhsuk-heading-l">
+      Check your answers
+    </h1>
+
+    <h2 class="nhsuk-heading-m">
+      Team member details
+    </h2>
+
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Full name" },
+          value: { text: data['r21-team-full-name'] or "James Pearson" },
+          actions: { items: [{ href: "enter-details?r21-team-return=check-answers#r21-team-full-name", text: "Change", visuallyHiddenText: "full name" }] }
+        },
+        {
+          key: { text: "Email address" },
+          value: { text: data['r21-team-email-address'] or "j.pearson@email.nhs.uk" },
+          actions: { items: [{ href: "enter-details?r21-team-return=check-answers#r21-team-email-address", text: "Change", visuallyHiddenText: "email address" }] }
+        },
+        {
+          key: { text: "Mobile number" },
+          value: { text: data['r21-team-mobile-number'] or "Not provided" },
+          actions: { items: [{ href: "enter-details?r21-team-return=check-answers#r21-team-mobile-number", text: "Change", visuallyHiddenText: "mobile number" }] }
+        },
+        {
+          key: { text: "Phone number" },
+          value: { text: data['r21-team-phone-number'] or "Not provided" },
+          actions: { items: [{ href: "enter-details?r21-team-return=check-answers#r21-team-phone-number", text: "Change", visuallyHiddenText: "phone number" }] }
+        },
+        {
+          key: { text: "Role" },
+          value: { text: data['r21-team-role'] or "Superuser" },
+          actions: { items: [{ href: "permissions?r21-team-return=check-answers#r21-team-role", text: "Change", visuallyHiddenText: "role" }] }
+        }
+      ]
+    }) }}
+
+    <form action="/r21/admin/add-team-member/check-answers" method="post" novalidate>
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Submit
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

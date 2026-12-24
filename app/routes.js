@@ -2087,6 +2087,79 @@ router.post('/r21/auth-app-router-EU', function (req, res) {
 })
 
 
+// ROUTES FOR R21 H7 ADMIN JOURNEYS (session keys r21-admin- for onboarding, r21-team- for add a team member)
+// Change links on check your answers add r21-admin-return / r21-team-return = check-answers to the URL,
+// so Continue on the question goes straight back to check your answers.
+
+const r21AdminKeys = ['r21-admin-action', 'r21-admin-organisation', 'r21-admin-full-name', 'r21-admin-email-address', 'r21-admin-email-address-confirmed', 'r21-admin-mobile-number', 'r21-admin-phone-number', 'r21-admin-return']
+const r21TeamKeys = ['r21-team-full-name', 'r21-team-email-address', 'r21-team-email-address-confirmed', 'r21-team-mobile-number', 'r21-team-phone-number', 'r21-team-role', 'r21-team-return', 'r21-team-added']
+
+// Only the onboarding route is built, so every option continues to it
+router.post('/r21/admin/onboard/what-would-you-like-to-do', function (req, res) {
+  res.redirect('/r21/admin/onboard/register-organisation')
+})
+
+router.post('/r21/admin/onboard/register-organisation', function (req, res) {
+  if (req.session.data['r21-admin-return'] === 'check-answers') {
+    delete req.session.data['r21-admin-return']
+    res.redirect('/r21/admin/onboard/check-answers')
+  } else {
+    res.redirect('/r21/admin/onboard/enter-details')
+  }
+})
+
+router.post('/r21/admin/onboard/enter-details', function (req, res) {
+  delete req.session.data['r21-admin-return']
+  res.redirect('/r21/admin/onboard/check-answers')
+})
+
+router.post('/r21/admin/onboard/check-answers', function (req, res) {
+  res.redirect('/r21/admin/onboard/registration-complete')
+})
+
+// "Register another organisation" on registration complete: clear the answers and start again
+router.get('/r21/admin/onboard/start-again', function (req, res) {
+  r21AdminKeys.forEach(function (key) { delete req.session.data[key] })
+  res.redirect('/r21/admin/onboard/register-organisation')
+})
+
+// "Add team member" on the organisation page: clear the last team member's answers (keeps anyone already added on the page)
+router.post('/r21/admin/add-team-member/organisation', function (req, res) {
+  r21TeamKeys.filter(function (key) { return key !== 'r21-team-added' }).forEach(function (key) { delete req.session.data[key] })
+  res.redirect('/r21/admin/add-team-member/enter-details')
+})
+
+router.post('/r21/admin/add-team-member/enter-details', function (req, res) {
+  if (req.session.data['r21-team-return'] === 'check-answers') {
+    delete req.session.data['r21-team-return']
+    res.redirect('/r21/admin/add-team-member/check-answers')
+  } else {
+    res.redirect('/r21/admin/add-team-member/permissions')
+  }
+})
+
+router.post('/r21/admin/add-team-member/permissions', function (req, res) {
+  delete req.session.data['r21-team-return']
+  res.redirect('/r21/admin/add-team-member/check-answers')
+})
+
+router.post('/r21/admin/add-team-member/check-answers', function (req, res) {
+  req.session.data['r21-team-added'] = 'yes'
+  res.redirect('/r21/admin/add-team-member/organisation')
+})
+
+// Index entry links: start each admin journey with no answers saved
+router.get('/r21/admin/onboard/start', function (req, res) {
+  r21AdminKeys.forEach(function (key) { delete req.session.data[key] })
+  res.redirect('/r21/admin/onboard/what-would-you-like-to-do')
+})
+
+router.get('/r21/admin/add-team-member/start', function (req, res) {
+  r21TeamKeys.forEach(function (key) { delete req.session.data[key] })
+  res.redirect('/r21/admin/add-team-member/organisation')
+})
+
+
 // ROUTES FOR V24 support questions
 
 router.post('/v24/application/additional-support-a', function (req, res) {

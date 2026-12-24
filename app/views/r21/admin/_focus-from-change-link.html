@@ -1,0 +1,10 @@
+{#- H7 admin journeys: Change links on check your answers go to the question page with the field id in the URL (for example enter-details#r21-admin-mobile-number).
+    The browser scrolls to the field but does not focus it, so focus it here. #}
+<script>
+  (function () {
+    var id = window.location.hash.slice(1)
+    if (!id) return
+    var field = document.getElementById(id)
+    if (field && /^(INPUT|SELECT|TEXTAREA)$/.test(field.tagName)) field.focus()
+  })()
+</script>

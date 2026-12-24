@@ -1,0 +1,63 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey: BSA admin onboards an organisation and adds its first user. Copy from the live as-is screen on the H7 Miro board. #}
+
+{% block pageTitle %}
+What would you like to do? - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-back-link">
+      <a class="nhsuk-back-link__link" href="/r21/index">
+        <svg class="nhsuk-icon nhsuk-icon__chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="24" width="24">
+          <path d="M8.5 12c0-.3.1-.5.3-.7l5-5c.4-.4 1-.4 1.4 0s.4 1 0 1.4L10.9 12l4.3 4.3c.4.4.4 1 0 1.4s-1 .4-1.4 0l-5-5c-.2-.2-.3-.4-.3-.7z"></path>
+        </svg>
+        Go back</a>
+    </div>
+
+    <form action="/r21/admin/onboard/what-would-you-like-to-do" method="post" novalidate>
+      <div class="nhsuk-form-group">
+        <fieldset class="nhsuk-fieldset" aria-describedby="r21-admin-action-hint">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l">
+            <h1 class="nhsuk-fieldset__heading">
+              What would you like to do?
+            </h1>
+          </legend>
+          <div class="nhsuk-hint" id="r21-admin-action-hint">
+            Select an option
+          </div>
+          <div class="nhsuk-radios">
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r21-admin-action-1" name="r21-admin-action" type="radio" value="search">
+              <label class="nhsuk-label nhsuk-radios__label" for="r21-admin-action-1">
+                Search for an organisation in NHS Volunteering
+              </label>
+            </div>
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r21-admin-action-2" name="r21-admin-action" type="radio" value="onboard">
+              <label class="nhsuk-label nhsuk-radios__label" for="r21-admin-action-2">
+                Onboard an organisation into NHS Volunteering
+              </label>
+            </div>
+            <div class="nhsuk-radios__divider">or</div>
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r21-admin-action-3" name="r21-admin-action" type="radio" value="add">
+              <label class="nhsuk-label nhsuk-radios__label" for="r21-admin-action-3">
+                Add an organisation into the NHS Volunteering database
+              </label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

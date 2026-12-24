@@ -1,0 +1,128 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey (add or edit an existing user, admin org dashboard). Built from the live as-is screens on the H7 Miro board and bsa-admin/a4/trust-result (example organisation and team members).
+    To-be stickies applied: Mobile number row with a Change link for each user, "Telephone Number" renamed "Phone number", button "Add new team member" renamed "Add team member".
+    Change links for existing team members are not built (no edit screens on the board yet).
+    After Submit on check your answers, the new team member shows at the end of the list. #}
+{%- set teamMembers = [
+  { name: 'Matt Flegel', mobile: '07700 900456', phone: '07555 555 555', email: 'matt.flegel@nhs.uk', role: 'Superuser' },
+  { name: 'Mike Wallace', mobile: '', phone: '07555 555 555', email: 'mike.wallace@nhs.uk', role: 'Recruiter' }
+] %}
+{%- if data['r21-team-added'] == 'yes' %}
+  {%- set added = teamMembers.push({
+    name: data['r21-team-full-name'] or 'James Pearson',
+    mobile: data['r21-team-mobile-number'],
+    phone: data['r21-team-phone-number'],
+    email: data['r21-team-email-address'] or 'j.pearson@email.nhs.uk',
+    role: data['r21-team-role'] or 'Superuser'
+  }) %}
+{%- endif %}
+
+{% block pageTitle %}
+Cumbria Northumberland Tyne and Wear NHS Foundation Trust - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-back-link">
+      <a class="nhsuk-back-link__link" href="/r21/index">
+        <svg class="nhsuk-icon nhsuk-icon__chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="24" width="24">
+          <path d="M8.5 12c0-.3.1-.5.3-.7l5-5c.4-.4 1-.4 1.4 0s.4 1 0 1.4L10.9 12l4.3 4.3c.4.4.4 1 0 1.4s-1 .4-1.4 0l-5-5c-.2-.2-.3-.4-.3-.7z"></path>
+        </svg>
+        Go back</a>
+    </div>
+
+    <h1 class="nhsuk-heading-l">Cumbria Northumberland Tyne and Wear NHS Foundation Trust</h1>
+
+    <h2 class="nhsuk-heading-m">Parent organisation details</h2>
+
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Has this organisation been onboarded?" },
+          value: { text: "Yes" }
+        },
+        {
+          key: { text: "Is this an NHS organisation?" },
+          value: { text: "Yes" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "if this is an NHS organisation" }] }
+        },
+        {
+          key: { text: "Name of organisation" },
+          value: { text: "Cumbria Northumberland Tyne and Wear NHS Foundation Trust" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "name of organisation" }] }
+        },
+        {
+          key: { text: "URL" },
+          value: { text: "www.trustwebsite.com" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "URL" }] }
+        },
+        {
+          key: { text: "Address" },
+          value: { html: "Jubilee Rd<br>Newcastle upon Tyne<br>NE3 3XT" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "address" }] }
+        },
+        {
+          key: { text: "Privacy policy" },
+          value: { text: "www.linktoprivacypolicy.com" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "privacy policy" }] }
+        },
+        {
+          key: { text: "About" },
+          value: { html: "<p>Some about information related to this trust.</p><p>Some more about information related to this trust.</p>" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "about" }] }
+        },
+        {
+          key: { text: "Organisation logo" },
+          value: { text: "" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "organisation logo" }] }
+        }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-m">Contact information</h2>
+
+    {% for member in teamMembers %}
+    <h3 class="nhsuk-heading-s">{{ member.name }}</h3>
+
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Name" },
+          value: { text: member.name },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "name for " + member.name }] }
+        },
+        {
+          key: { text: "Mobile number" },
+          value: { text: member.mobile or "Not provided" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "mobile number for " + member.name }] }
+        },
+        {
+          key: { text: "Phone number" },
+          value: { text: member.phone or "Not provided" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "phone number for " + member.name }] }
+        },
+        {
+          key: { text: "Email address" },
+          value: { text: member.email }
+        },
+        {
+          key: { text: "Role" },
+          value: { text: member.role },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "role for " + member.name }] }
+        }
+      ]
+    }) }}
+    {% endfor %}
+
+    <form action="/r21/admin/add-team-member/organisation" method="post" novalidate>
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Add team member
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

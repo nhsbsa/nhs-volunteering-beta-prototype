@@ -1,0 +1,115 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey (add a team member). To-be screen on the H7 Miro board (fields from r21/new-user-details) with its stickies applied:
+    "new" removed from the H1, page title matches the H1, intro paragraph removed in this version of the flow.
+    Error state: errors/enter-details-error sets r21Error and extends this page. Values are example inputs that trigger each error. #}
+{%- set error = {
+  mobile: { text: 'Enter a valid mobile number', value: '07700 9001AB' },
+  phone: { text: 'Phone number must be 15 characters or less', value: '0151 5588 6666 7777' }
+} if r21Error else false %}
+
+{% block pageTitle %}
+{{ "Error: " if error }}Enter the details for this team member - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-back-link">
+      <a class="nhsuk-back-link__link" href="{{ 'check-answers' if data['r21-team-return'] == 'check-answers' else 'organisation' }}">
+        <svg class="nhsuk-icon nhsuk-icon__chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="24" width="24">
+          <path d="M8.5 12c0-.3.1-.5.3-.7l5-5c.4-.4 1-.4 1.4 0s.4 1 0 1.4L10.9 12l4.3 4.3c.4.4.4 1 0 1.4s-1 .4-1.4 0l-5-5c-.2-.2-.3-.4-.3-.7z"></path>
+        </svg>
+        Go back</a>
+    </div>
+
+    {% if error %}
+    <div class="nhsuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list" role="list">
+          <li><a href="#r21-team-mobile-number">{{ error.mobile.text }}</a></li>
+          <li><a href="#r21-team-phone-number">{{ error.phone.text }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="nhsuk-heading-l">
+      Enter the details for this team member
+    </h1>
+
+    <form action="/r21/admin/add-team-member/enter-details" method="post" novalidate>
+
+      <div class="nhsuk-form-group">
+        <label class="nhsuk-label" for="r21-team-full-name">
+          Full name
+        </label>
+        <input class="nhsuk-input" id="r21-team-full-name" name="r21-team-full-name" type="text" autocomplete="name" value="{{ data['r21-team-full-name'] if not error }}">
+      </div>
+
+      <div class="nhsuk-form-group">
+        <label class="nhsuk-label" for="r21-team-email-address">
+          Email address
+        </label>
+        <input class="nhsuk-input" id="r21-team-email-address" name="r21-team-email-address" type="email" autocomplete="email" spellcheck="false" value="{{ data['r21-team-email-address'] if not error }}">
+      </div>
+
+      <div class="nhsuk-form-group">
+        <label class="nhsuk-label" for="r21-team-email-address-confirmed">
+          Confirm email address
+        </label>
+        <input class="nhsuk-input" id="r21-team-email-address-confirmed" name="r21-team-email-address-confirmed" type="email" autocomplete="email" spellcheck="false" value="{{ data['r21-team-email-address-confirmed'] if not error }}">
+      </div>
+
+      <div class="nhsuk-form-group{% if error.mobile %} nhsuk-form-group--error{% endif %}">
+        <label class="nhsuk-label" for="r21-team-mobile-number">
+          Mobile number (optional)
+        </label>
+        <div id="r21-team-mobile-number-hint" class="nhsuk-hint">
+          We'll use this number to send security codes if the team member chooses text message as their additional sign-in method. Enter a UK number, for example 07700 900123.
+        </div>
+        {% if error.mobile %}
+        <span class="nhsuk-error-message" id="r21-team-mobile-number-error">
+          <span class="nhsuk-u-visually-hidden">Error:</span> {{ error.mobile.text }}
+        </span>
+        {% endif %}
+        <input class="nhsuk-input{% if error.mobile %} nhsuk-input--error{% endif %}" id="r21-team-mobile-number" name="r21-team-mobile-number" type="tel"
+          aria-describedby="r21-team-mobile-number-hint{% if error.mobile %} r21-team-mobile-number-error{% endif %}" autocomplete="tel" value="{{ error.mobile.value if error else data['r21-team-mobile-number'] }}">
+      </div>
+
+      <div class="nhsuk-form-group{% if error.phone %} nhsuk-form-group--error{% endif %}">
+        <label class="nhsuk-label" for="r21-team-phone-number">
+          Phone number (optional)
+        </label>
+        <div id="r21-team-phone-number-hint" class="nhsuk-hint">
+          We'll use this number as contact information on the recruiter's adverts
+        </div>
+        {% if error.phone %}
+        <span class="nhsuk-error-message" id="r21-team-phone-number-error">
+          <span class="nhsuk-u-visually-hidden">Error:</span> {{ error.phone.text }}
+        </span>
+        {% endif %}
+        <input class="nhsuk-input{% if error.phone %} nhsuk-input--error{% endif %}" id="r21-team-phone-number" name="r21-team-phone-number" type="tel"
+          aria-describedby="r21-team-phone-number-hint{% if error.phone %} r21-team-phone-number-error{% endif %}" autocomplete="tel" value="{{ error.phone.value if error else data['r21-team-phone-number'] }}">
+      </div>
+
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>Do not use a shared inbox email address.</p>
+      </div>
+
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% include "r21/admin/_focus-from-change-link.html" %}
+{% if error %}
+<script src="/nhsuk-frontend/nhsuk.min.js"></script>
+{% endif %}
+{% endblock %}

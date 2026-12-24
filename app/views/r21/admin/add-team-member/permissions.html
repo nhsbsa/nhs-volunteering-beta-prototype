@@ -1,0 +1,61 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey (add a team member). Live as-is screen on the H7 Miro board (no to-be changes on the board), markup from r14/user-management-mvp-2/new-user-select-privilege. #}
+
+{% block pageTitle %}
+What permissions should this team member have? - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-back-link">
+      <a class="nhsuk-back-link__link" href="{{ 'check-answers' if data['r21-team-return'] == 'check-answers' else 'enter-details' }}">
+        <svg class="nhsuk-icon nhsuk-icon__chevron-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" height="24" width="24">
+          <path d="M8.5 12c0-.3.1-.5.3-.7l5-5c.4-.4 1-.4 1.4 0s.4 1 0 1.4L10.9 12l4.3 4.3c.4.4.4 1 0 1.4s-1 .4-1.4 0l-5-5c-.2-.2-.3-.4-.3-.7z"></path>
+        </svg>
+        Go back</a>
+    </div>
+
+    <form action="/r21/admin/add-team-member/permissions" method="post" novalidate>
+      <div class="nhsuk-form-group">
+        <fieldset class="nhsuk-fieldset">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l">
+            <h1 class="nhsuk-fieldset__heading">
+              What permissions should this team member have?
+            </h1>
+          </legend>
+
+          <div class="nhsuk-inset-text">
+            <span class="nhsuk-u-visually-hidden">Information: </span>
+            <p>Superusers can manage listings and other team members. Recruiters can only manage listings. You can have up to 5 superusers.</p>
+          </div>
+
+          <div class="nhsuk-radios">
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r21-team-role" name="r21-team-role" type="radio" value="Superuser"{% if data['r21-team-role'] == 'Superuser' %} checked{% endif %}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r21-team-role">
+                Superuser
+              </label>
+            </div>
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="r21-team-role-2" name="r21-team-role" type="radio" value="Recruiter"{% if data['r21-team-role'] == 'Recruiter' %} checked{% endif %}>
+              <label class="nhsuk-label nhsuk-radios__label" for="r21-team-role-2">
+                Recruiter
+              </label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+        Continue
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% include "r21/admin/_focus-from-change-link.html" %}
+{% endblock %}

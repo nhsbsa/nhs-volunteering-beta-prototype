@@ -1,0 +1,31 @@
+{% extends 'layout_vol_header_recruiter.html' %}
+
+{#- H7 admin journey (onboarding). Copy from the live as-is screen on the H7 Miro board (same in the to-be row), markup from bsa-admin/confirmation-page. #}
+
+{% block pageTitle %}
+Registration complete - NHS Volunteering
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content">
+        <h1 class="nhsuk-card__heading nhsuk-heading-l">
+          Registration complete
+        </h1>
+        <p class="nhsuk-card__description">
+          {{ data['r21-admin-organisation'] or 'Airedale NHS Foundation Trust' }}
+        </p>
+      </div>
+    </div>
+
+    <h2 class="nhsuk-heading-m">What happens next</h2>
+    <p class="nhsuk-body">The recruiter will receive an email with a link to finish setting up their account.</p>
+    <p class="nhsuk-body">Once their account is set up, they can start using NHS Volunteering.</p>
+    <p class="nhsuk-body"><a href="/r21/admin/onboard/start-again">Register another organisation</a></p>
+
+  </div>
+</div>
+{% endblock %}
